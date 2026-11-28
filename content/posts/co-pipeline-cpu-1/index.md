@@ -212,7 +212,7 @@ R[k] <- R[rt]
 
 ### promise 的发射
 
-当指令在 IF/ID 时，我们将指令进行译码后填入相应的 $target$ 和 $lag$ 即可。
+当指令在 IF/ID 时，我们将指令进行译码后填入相应的 $target$ 和 $lag$ 。
 
 ```verilog
 // issue the promise
@@ -273,7 +273,7 @@ end
 endfunction
 ```
 
-在 FDreg 中，我们将 promise 塞入即可：
+在 FDreg 中，我们将 promise 塞入：
 ```verilog
 FDreg FDreg(
     .F_promise(issue_promise(ins)),
@@ -352,7 +352,7 @@ end
 
 最终，当 promise 传递到 W 级后，将携带的写入信息直接写入寄存器堆中即可。
 
-写入寄存器编号应当将 promise 的 target 段中 1 的位置解码出来。等价于取以二为低的对数。
+写入寄存器编号应当将 promise 的 target 段中 1 的位置解码出来。等价于取以二为底的对数。
 
 ```verilog
 function [4:0] get_bit(input [31:0] x);
@@ -380,7 +380,9 @@ RF RF(
 
 ### promise 用于转发和阻塞
 
-处理转发时，我们只需要在各级需要 RD1 和 RD2 时，无脑用后续流水级的 promise 更新即可。
+处理转发时，我们只需要在各级需要 RD1 和 RD2 时，无脑用后续流水级的 promise 更新就好了（因为没有被阻塞那么一定来得及转发）。
+
+这里要注意嵌套顺序，扫描的顺序应该是从后向前
 
 以 D 级为例：
 
@@ -394,13 +396,14 @@ begin
     obj = origin[0+:5];
     update = (
         lag == 5'd0                 // data promise is ready
-        && obj != 5'd0           // promise is valid
+        && obj != 5'd0           	// promise is valid
         && target[obj] ?
             {val, obj} : origin
     );
 end
 endfunction
 
+// 先使用 W 级数据，再使用 M 级数据，最后是 E 级
 assign fwD_RD1 = 
     update(update(update({RF_RD1, D_rs}, W_promise), M_promise), E_promise) >> 5;
 assign fwD_RD2 = 
