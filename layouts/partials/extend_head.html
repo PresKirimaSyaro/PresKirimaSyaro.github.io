@@ -21,6 +21,9 @@
 window.MathJax = {
   tex: {
     packages: {'[+]': ['mathtools']},
+    macros: {
+      underbar: ['\\underline{#1}', 1]
+    },
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$'], ['\\[', '\\]']],
     processEscapes: true,
