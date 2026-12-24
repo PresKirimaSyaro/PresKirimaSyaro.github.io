@@ -10,7 +10,7 @@ author: "PresKirimaSyaro"
 showToc: true
 TocOpen: false
 description: ""
-summary: ""
+summary: "正则表达式以及其与 DFA、NFA 的等价性，辛普森构造法"
 comments: true
 weight: 14
 ---

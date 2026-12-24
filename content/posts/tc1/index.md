@@ -8,7 +8,7 @@ author: "PresKirimaSyaro"
 showToc: true
 TocOpen: false
 description: ""
-summary: ""
+summary: "前言，DFA"
 comments: true
 slug: "tc1"
 weight: 11

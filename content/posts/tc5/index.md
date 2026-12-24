@@ -10,7 +10,7 @@ author: "PresKirimaSyaro"
 showToc: true
 TocOpen: false
 description: ""
-summary: ""
+summary: "正则语言泵引理，证明非正则的方法"
 comments: true
 weight: 15
 ---

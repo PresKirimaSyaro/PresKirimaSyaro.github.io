@@ -10,7 +10,7 @@ author: "PresKirimaSyaro"
 showToc: true
 TocOpen: false
 description: ""
-summary: ""
+summary: "非确定性，NFA，子集构造法"
 comments: true
 weight: 13
 ---

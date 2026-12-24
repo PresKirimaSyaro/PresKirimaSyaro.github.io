@@ -8,7 +8,7 @@ author: "PresKirimaSyaro"
 showToc: true
 TocOpen: false
 description: ""
-summary: ""
+summary: "语言与文法，语言的运算，正则语言"
 comments: true
 slug: "tc2"
 weight: 12
